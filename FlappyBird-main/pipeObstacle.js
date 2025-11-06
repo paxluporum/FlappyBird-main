@@ -3,11 +3,13 @@
 export class PipeObstacle {
 
     x = 300;
-    y = 50;
+    y = 150;
     height = 500;
+    width = 100;
     canvas;
     pencil;
     speed = 10;
+    gap = 50;
 
     //pipe parts
     topPipe;
@@ -23,18 +25,26 @@ export class PipeObstacle {
         this.pencil.fillStyle = 'blue'; // Set the fill color
         this.pencil.fillRect(
             this.x, 
-            this.y - (this.height - this.y), 
-            100, 
+            this.y - this.height, 
+            width, 
             this.height
         ); // x, y, w, h
 
         //bottom pipe
         this.pencil.fillStyle = 'violet'; // Set the fill color
-        this.pencil.fillRect(this.x, this.y + 350, 100, this.height); // x, y, w, h
+        this.pencil.fillRect(
+            this.x, 
+            this.y + this.gap, 
+            width,
+            this.height); // x, y, w, h
     }
 
     move() {
         this.x -= this.speed;
+
+        if(this.x < -this.width) {
+            this.x = this.canvas.width;
+        }
     }
 
 
